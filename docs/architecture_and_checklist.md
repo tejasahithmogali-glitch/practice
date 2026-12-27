@@ -369,7 +369,7 @@ sequenceDiagram
 
 ## 6. Two-Person Checklist (Round 1 Presentation)
 
-> **Status Snapshot (2026-12-27 10:21 IST):** Both Teja's **Database & Backend** and Harsha's **Frontend, UX & Presentation Deck** are built and wired together in [`tejasahithmogali-glitch/practice`](https://github.com/tejasahithmogali-glitch/practice). Only live team rehearsal remains open!
+> **Status Snapshot (2026-12-27 10:27 IST):** Both Teja's **Database & Backend** (`10/10`, commit `0d20758`) and Harsha's **Frontend, UX & Presentation Deck** (`8/8`, commit `f2bbc2d`) are complete, verified (`6/6` backend tests + `vite build` succeeded), and pushed to [`tejasahithmogali-glitch/practice`](https://github.com/tejasahithmogali-glitch/practice). Only **live team rehearsal** (and optional Round 2 enhancements) remain!
 
 ### Person A — Teja (Focus: Database & Backend)
 - [x] **Architecture ownership:** Finalized end-to-end architecture diagram covering API gateway, modular FastAPI backend, PostgreSQL+PostGIS, Redis, WebSocket broker, and OCPP/notifications.
