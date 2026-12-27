@@ -369,7 +369,7 @@ sequenceDiagram
 
 ## 6. Two-Person Checklist (Round 1 Presentation)
 
-> **Status Snapshot (2026-12-27 10:14 IST):** Teja's Database & Backend part is complete, verified (`6/6` tests passing), and pushed to [`tejasahithmogali-glitch/practice`](https://github.com/tejasahithmogali-glitch/practice) (commit `0d20758`, `2026-12-27 10:09:01 IST`).
+> **Status Snapshot (2026-12-27 10:21 IST):** Both Teja's **Database & Backend** and Harsha's **Frontend, UX & Presentation Deck** are built and wired together in [`tejasahithmogali-glitch/practice`](https://github.com/tejasahithmogali-glitch/practice). Only live team rehearsal remains open!
 
 ### Person A — Teja (Focus: Database & Backend)
 - [x] **Architecture ownership:** Finalized end-to-end architecture diagram covering API gateway, modular FastAPI backend, PostgreSQL+PostGIS, Redis, WebSocket broker, and OCPP/notifications.
@@ -384,21 +384,21 @@ sequenceDiagram
 - [x] **Bonus — Runnable backend, tests & GitHub push:** Verified `6/6` automated tests in `tests/test_api.py` and pushed clean commit `0d20758` to `tejasahithmogali-glitch/practice`.
 
 ### Person B — Harsha (Focus: Frontend, UX & Presentation Story)
-- [ ] **Problem & persona slide:** Frame the EV owner's pain (range anxiety, arriving at broken chargers, unpredictable queues) with 1 concise user story.
-- [ ] **Live map wireframe/mockup:** Design the map view showing color-coded pins (green/amber/red/grey), filters (connector type, kW, wait time), and clustering.
-- [ ] **Station detail & slot picker mockup:** Show connector list, live availability timeline, estimated wait badge with confidence indicator, and reliability score.
-- [ ] **Booking flow UI:** Wireframe Hold countdown timer → Confirm → QR/PIN check-in screen → Cancel/Reschedule + navigation deep link.
-- [ ] **Fault reporting UI:** Wireframe the 1-tap report modal (category chips, optional photo, instant feedback) and "Still broken? / Working now" confirmation prompt.
-- [ ] **Frontend architecture slide:** Cover PWA/React stack, Map SDK, TanStack Query caching, WebSocket subscription per map viewport, and offline/reconnecting states.
-- [ ] **Design system & slide deck layout:** Consistent colors matching charger statuses, clean typography, readable diagrams, and concise bullet points (no walls of text).
-- [ ] **Demo script / click-through narrative:** Walk judges through one seamless journey (Discover → Check wait time → Book slot → Report fault on another stall).
+- [x] **Problem & persona slide:** Built into Slides 1–2 of `docs/presentation_deck.html` (ghost availability, blind queues, race conditions + EV commuter persona).
+- [x] **Live map wireframe/mockup:** Implemented interactive Leaflet map (`frontend/src/components/LiveMap.jsx`) with `GREEN`/`AMBER`/`RED`/`GREY` pins, wait-time badges, connector/kW/available filters, and legend.
+- [x] **Station detail & slot picker mockup:** Implemented `frontend/src/components/StationSheet.jsx` with per-connector wait-time breakdown, confidence badge, reliability score, amenities, directions, and live slot picker.
+- [x] **Booking flow UI:** Implemented `frontend/src/components/BookingModal.jsx` and `MyBookingsDrawer.jsx` with live 5:00 hold countdown → Confirm → Check-in PIN/QR → Google Maps deep link → Cancel.
+- [x] **Fault reporting UI:** Implemented `frontend/src/components/FaultModal.jsx` with 1-tap category chips, optional presigned photo input, instant status/reliability feedback, and "Still broken? / Working now" voting buttons.
+- [x] **Frontend architecture slide:** Included in Slide 4 of `docs/presentation_deck.html`; implemented React 18 + Vite PWA (`manifest.json`), REST client (`api.js`), and auto-reconnecting `useLiveUpdates` WebSocket hook with live status pill.
+- [x] **Design system & slide deck layout:** Built consistent status tokens in `frontend/src/styles.css` and a self-contained keyboard-navigable 9-slide deck in `docs/presentation_deck.html`.
+- [x] **Demo script / click-through narrative:** Written in `docs/demo_script_harsha.md` (Discover → Check ETA → Hold & Confirm → Report fault & vote → handoff to Teja).
 
 ### Shared Checkpoints (Teja & Harsha Together)
-- [ ] **Align API ↔ UI data fields:** Harsha to review [`docs/api_contracts.md`](https://github.com/tejasahithmogali-glitch/practice/blob/main/docs/api_contracts.md) and confirm every UI element maps 1-to-1 to a backend endpoint and DB column.
-- [ ] **Walk through 1 happy path + 2 failure paths:** (1) Normal booking, (2) Two users clicking the same slot simultaneously, (3) Charger reported faulty while a user has an upcoming booking. *(Backend tests already pass for all 3.)*
-- [x] **Decide tech stack story & Round 2 MVP scope:** Backend stack finalized as FastAPI + SQLAlchemy + PostgreSQL/PostGIS + Redis + WebSocket; Harsha just needs to confirm Frontend stack (React/Next.js + Leaflet/Mapbox).
-- [ ] **Time-boxed rehearsal:** Practice the pitch (typically 3–5 min) — Harsha drives problem + UX journey; Teja drives architecture, DB integrity, wait-time logic, fault triage, and scalability.
-- [ ] **Q&A prep:** Review drafted answers in [`docs/speaker_notes.md`](https://github.com/tejasahithmogali-glitch/practice/blob/main/docs/speaker_notes.md) together:
+- [x] **Align API ↔ UI data fields:** Every UI element in `frontend/src/` maps 1-to-1 to Teja's REST & WebSocket contracts in `docs/api_contracts.md`.
+- [x] **Walk through 1 happy path + 2 failure paths:** Covered in both backend tests (`tests/test_api.py`) and interactive frontend flows (normal hold/confirm/check-in, 409 double-booking rejection, fault auto-triage & recovery).
+- [x] **Decide tech stack story & Round 2 MVP scope:** Finalized end-to-end as React 18 + Vite + Leaflet PWA ↔ FastAPI + SQLAlchemy + PostgreSQL/PostGIS + Redis + WebSocket.
+- [ ] **Time-boxed rehearsal:** Practice the 3–5 min pitch out loud together — Harsha drives slides 1–4 + UI demo; Teja drives slides 5–8 (architecture, DB integrity, wait-time logic, fault triage, scalability).
+- [x] **Q&A prep:** Crisp judge answers drafted in `docs/speaker_notes.md` (review together before presenting):
   - *"How do you know a charger is truly working without hardware access?"* (OCPP/operator feeds + heartbeat timeouts + weighted crowd-sourced reports + reliability scores.)
   - *"What if two users book the exact same slot at the same millisecond?"* (Redis lock + PostgreSQL GiST exclusion constraint.)
   - *"How do you prevent fake fault reports?"* (1 report per user per window + trust score + multi-user/photo threshold before taking a stall offline.)

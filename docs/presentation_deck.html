@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoltSlot — Round 1 Presentation Deck</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-2: #1e293b;
+      --line: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --sky: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top right, #132a24, var(--bg) 52%);
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .deck-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 28px;
+      font-size: 13px;
+      color: var(--muted);
+      border-bottom: 1px solid rgba(51,65,85,0.5);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--text); }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
+    .stage {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 24px 36px;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1080px;
+      min-height: 520px;
+      background: rgba(17, 24, 39, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 46px 52px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+      animation: fade 0.25s ease;
+    }
+    .slide.active { display: flex; flex-direction: column; justify-content: center; }
+    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+    .owner {
+      display: inline-block;
+      margin-left: 10px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: var(--sky);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    h1 { font-size: 52px; line-height: 1.06; margin: 0 0 18px; letter-spacing: -0.03em; }
+    h2 { font-size: 36px; line-height: 1.12; margin: 0 0 22px; letter-spacing: -0.025em; }
+    p.lead { font-size: 20px; color: var(--muted); line-height: 1.5; max-width: 780px; margin: 0 0 28px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .box {
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .box h3 { margin: 0 0 8px; font-size: 17px; }
+    .box p, .box li { margin: 0; font-size: 14.5px; color: #cbd5e1; line-height: 1.5; }
+    .box ul { padding-left: 18px; margin: 8px 0 0; }
+    .stat { font-size: 34px; font-weight: 900; color: var(--green); margin-bottom: 4px; }
+    .pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-right: 6px;
+      margin-top: 6px;
+    }
+    .p-green { background: rgba(16,185,129,0.18); color: #6ee7b7; }
+    .p-amber { background: rgba(245,158,11,0.18); color: #fcd34d; }
+    .p-red { background: rgba(239,68,68,0.18); color: #fca5a5; }
+    .p-grey { background: rgba(148,163,184,0.18); color: #cbd5e1; }
+    .flow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .flow-step {
+      flex: 1;
+      text-align: center;
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 12px;
+    }
+    .flow-arrow { color: var(--green); font-size: 24px; font-weight: 900; }
+    code {
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 13px;
+      background: #0f172a;
+      color: #6ee7b7;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    pre {
+      background: #0f172a;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13px;
+      color: #a7f3d0;
+      overflow-x: auto;
+      margin: 12px 0 0;
+    }
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 28px;
+      border-top: 1px solid rgba(51,65,85,0.5);
+    }
+    button.nav {
+      padding: 9px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card-2);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.nav:hover { border-color: var(--green); }
+    .progress {
+      flex: 1;
+      max-width: 420px;
+      height: 6px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0 20px;
+    }
+    .progress-bar { height: 100%; background: var(--green); transition: width 0.25s ease; }
+  </style>
+</head>
+<body>
+  <div class="deck-top">
+    <div class="brand"><span class="dot"></span>VoltSlot · EV Charging Slot Finder</div>
+    <div id="counter">Slide 1 / 9</div>
+  </div>
+
+  <main class="stage">
+    <!-- Slide 1 -->
+    <section class="slide active">
+      <div class="eyebrow">Round 1 Architecture & Product Pitch</div>
+      <h1>VoltSlot: Zero wasted trips, predictable EV waits.</h1>
+      <p class="lead">
+        A real-time EV charging slot finder combining live charger status, double-booking-safe slot reservations,
+        honest wait-time ETAs, and crowd-sourced fault reporting.
+      </p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <span class="pill p-green">Person A · Teja — Database & Backend</span>
+        <span class="pill p-amber">Person B · Harsha — Frontend, UX & Pitch</span>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide">
+      <div class="eyebrow">The Problem <span class="owner">Harsha</span></div>
+      <h2>EV owners lose 30–60 minutes hunting working chargers.</h2>
+      <div class="grid-3">
+        <div class="box">
+          <div class="stat" style="color:var(--red);">Ghost</div>
+          <h3>Broken stalls shown as "Free"</h3>
+          <p>Apps rely on stale operator pings; drivers arrive at cracked cables, dead screens, or ICE'd bays.</p>
+        </div>
+        <div class="box">
+          <div class="stat" style="color:var(--amber);">Blind</div>
+          <h3>Unpredictable queues</h3>
+          <p>No visibility into active SoC progress or drivers already heading to the same charger.</p>
+        </div>
+        <div class="box">
+          <div class="stat" style="color:var(--sky);">Races</div>
+          <h3>No guaranteed slot</h3>
+          <p>Even when a stall frees up, whoever plugs in first wins — fueling range anxiety.</p>
+        </div>
+      </div>
+      <p class="lead" style="font-size:16px; margin-top:24px;">
+        <strong>Persona — Daily EV Commuter (18% battery left):</strong> Needs a working 60 kW+ CCS2 charger within 5 km,
+        wants to know the exact wait before detouring, and wants to lock the stall while driving over.
+      </p>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide">
+      <div class="eyebrow">Solution Overview <span class="owner">Harsha</span></div>
+      <h2>Four core pillars built end to end</h2>
+      <div class="grid-4">
+        <div class="box">
+          <h3>Live Status Map</h3>
+          <p>Color-coded Leaflet pins updated over WebSockets per visible map tile.</p>
+          <div>
+            <span class="pill p-green">Free</span>
+            <span class="pill p-amber">Busy</span>
+            <span class="pill p-red">Faulty</span>
+            <span class="pill p-grey">Reserved</span>
+          </div>
+        </div>
+        <div class="box">
+          <h3>Book a Slot</h3>
+          <p>2-phase 5-minute hold countdown → confirm → QR/PIN check-in + 10-min grace window.</p>
+        </div>
+        <div class="box">
+          <h3>Estimated Wait</h3>
+          <p>Per-connector ETA backed by live SoC telemetry or historical median, with confidence label.</p>
+        </div>
+        <div class="box">
+          <h3>Report a Fault</h3>
+          <p>1-tap issue chips + optional photo proof + community "Still broken / Working now" voting.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide">
+      <div class="eyebrow">User Journey & UX <span class="owner">Harsha</span></div>
+      <h2>Seamless 4-step driver flow (built in React + Leaflet PWA)</h2>
+      <div class="flow">
+        <div class="flow-step">
+          <div class="stat">1</div>
+          <h3>Discover</h3>
+          <p style="font-size:13px; color:#cbd5e1;">Filter by CCS2 / kW / Available now. Tap live pin on map.</p>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="stat">2</div>
+          <h3>Check ETA</h3>
+          <p style="font-size:13px; color:#cbd5e1;">Inspect stall wait time, confidence badge & reliability score.</p>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="stat">3</div>
+          <h3>Hold & Confirm</h3>
+          <p style="font-size:13px; color:#cbd5e1;">5:00 live countdown timer → Confirm → PIN + Directions.</p>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="stat">4</div>
+          <h3>Report & Vote</h3>
+          <p style="font-size:13px; color:#cbd5e1;">Flag faulty stalls in 1 tap; help crowd-verify live health.</p>
+        </div>
+      </div>
+      <div class="box" style="margin-top:20px;">
+        <strong>Frontend Architecture:</strong> React 18 + Vite PWA · Leaflet + OpenStreetMap (zero billing setup) ·
+        REST client aligned to <code>docs/api_contracts.md</code> · Auto-reconnecting WebSocket hook (<code>useLiveUpdates</code>) ·
+        Consistent 4-color status design system & mobile bottom-sheet layout.
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide">
+      <div class="eyebrow">End-to-End Architecture <span class="owner">Teja</span></div>
+      <h2>Modular monolith built for speed now, microservices later</h2>
+      <div class="flow">
+        <div class="flow-step">
+          <h3>Frontend PWA</h3>
+          <p style="font-size:13px; color:#cbd5e1;">React + Leaflet<br/>WS tile subscriber</p>
+        </div>
+        <div class="flow-arrow">⇄</div>
+        <div class="flow-step">
+          <h3>FastAPI Backend</h3>
+          <p style="font-size:13px; color:#cbd5e1;">Geo · Booking Lock<br/>Wait-Time · Fault Triage</p>
+        </div>
+        <div class="flow-arrow">⇄</div>
+        <div class="flow-step">
+          <h3>Data Layer</h3>
+          <p style="font-size:13px; color:#cbd5e1;">PostgreSQL + PostGIS<br/>Redis Cache/Locks/PubSub</p>
+        </div>
+        <div class="flow-arrow">←</div>
+        <div class="flow-step">
+          <h3>External Feeds</h3>
+          <p style="font-size:13px; color:#cbd5e1;">OCPP Telemetry<br/>S3 Photos · Alerts</p>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:20px;">
+        <div class="box">
+          <h3>Why Modular Monolith?</h3>
+          <p>Clean service boundaries (4 domains), single deployment, OpenAPI/Swagger auto-docs (19 endpoints), zero distributed-tx pain during MVP.</p>
+        </div>
+        <div class="box">
+          <h3>Geo-Tile WebSockets</h3>
+          <p>Clients subscribe only to visible <code>geohash_5</code> tiles (~5×5 km) — instant pin updates with minimal bandwidth.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide">
+      <div class="eyebrow">Database Schema & Integrity <span class="owner">Teja</span></div>
+      <h2>8 normalized tables + DB-enforced zero double-booking</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Core Entities</h3>
+          <ul>
+            <li><code>users</code> & <code>vehicles</code> (trust score, connector, kWh)</li>
+            <li><code>stations</code> (<code>GEOGRAPHY(POINT, 4326)</code> + GiST index)</li>
+            <li><code>chargers</code> (status, kW, heartbeat timestamp)</li>
+            <li><code>bookings</code> (<code>tstzrange slot_range</code>, hold expiry, PIN)</li>
+            <li><code>charging_sessions</code> (live SoC + ETA history)</li>
+            <li><code>fault_reports</code> & <code>charger_status_logs</code> (audit trail)</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Impossible to Double-Book</h3>
+          <p>Fast-path Redis <code>SET NX EX 300</code> lock + PostgreSQL exclusion constraint:</p>
+          <pre>ALTER TABLE bookings
+ADD CONSTRAINT no_overlapping_active_bookings
+EXCLUDE USING gist (
+  charger_id WITH =,
+  slot_range WITH &amp;&amp;
+)
+WHERE (status IN ('HELD','CONFIRMED','CHECKED_IN'));</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide">
+      <div class="eyebrow">Wait-Time & Fault Triage <span class="owner">Teja</span></div>
+      <h2>Honest ETAs & crowd-verified charger health</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Min-Heap Wait-Time Simulation</h3>
+          <ul>
+            <li>Excludes <code>FAULTY</code> / <code>OFFLINE</code> stalls automatically.</li>
+            <li>Computes remaining minutes from live SoC + kW taper factor.</li>
+            <li>Assigns queued bookings FIFO onto earliest free stall via min-heap.</li>
+            <li>Missing telemetry? Falls back to historical median & labels confidence:
+              <span class="pill p-green">HIGH</span>
+              <span class="pill p-amber">MEDIUM</span>
+              <span class="pill p-red">LOW</span>
+            </li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Fault State Machine</h3>
+          <ul>
+            <li><strong>Spam guard:</strong> 1 open report / user / charger / 6h.</li>
+            <li><strong>Auto-suspect:</strong> Verified photo OR ≥ 2 distinct users in 30 min → <code>SUSPECTED_FAULT</code>.</li>
+            <li><strong>Auto-offline:</strong> ≥ 3 reports OR operator → <code>FAULTY</code> (removed from booking + alerts upcoming reservations).</li>
+            <li><strong>Recovery:</strong> 2 "Working now" votes or operator resolves & restores stall.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide">
+      <div class="eyebrow">Edge Cases & Scalability <span class="owner">Teja</span></div>
+      <h2>Built to handle messy real-world failures</h2>
+      <div class="grid-3">
+        <div class="box">
+          <h3>Background Sweeper</h3>
+          <p>Runs every 30s to expire abandoned 5-min holds, release no-shows past 10 min, and flag silent chargers <code>OFFLINE</code> after 5 min.</p>
+        </div>
+        <div class="box">
+          <h3>Trust & Auditability</h3>
+          <p>Every status transition writes to append-only <code>charger_status_logs</code>, driving reliability scores and SLA reporting.</p>
+        </div>
+        <div class="box">
+          <h3>Scale Roadmap</h3>
+          <p>Read replicas + Redis geo-tile cache → monthly partitioned logs → dedicated OCPP ingestion microservice.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide">
+      <div class="eyebrow">Current Progress & Next Steps <span class="owner">Teja & Harsha</span></div>
+      <h2>Ready to demo live today — built end to end</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Already Built & Verified</h3>
+          <ul>
+            <li><strong>Backend & DB (Teja):</strong> FastAPI (19 routes), 8-table PostGIS schema, Redis design, WebSocket broker, <strong>6/6 pytest passed</strong>.</li>
+            <li><strong>Frontend & Deck (Harsha):</strong> React + Leaflet PWA with live status pins, filters, slot hold countdown, fault reporting & voting, 9-slide deck.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Round 2 Roadmap</h3>
+          <ul>
+            <li>Spin up PostgreSQL + PostGIS + Redis via Docker Compose.</li>
+            <li>Add live OCPP telemetry simulator feeding continuous SoC updates.</li>
+            <li>Push notifications (FCM / SMS) for impacted faulty bookings.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="controls">
+    <button class="nav" id="prevBtn">← Previous</button>
+    <div class="progress"><div class="progress-bar" id="bar"></div></div>
+    <div style="display:flex; gap:10px;">
+      <button class="nav" id="fsBtn">Fullscreen</button>
+      <button class="nav" id="nextBtn">Next →</button>
+    </div>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')]
+    let idx = 0
+    function render() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx))
+      document.getElementById('counter').textContent = `Slide ${idx + 1} / ${slides.length}`
+      document.getElementById('bar').style.width = `${((idx + 1) / slides.length) * 100}%`
+      document.getElementById('prevBtn').disabled = idx === 0
+      document.getElementById('nextBtn').disabled = idx === slides.length - 1
+    }
+    document.getElementById('prevBtn').onclick = () => { if (idx > 0) { idx--; render() } }
+    document.getElementById('nextBtn').onclick = () => { if (idx < slides.length - 1) { idx++; render() } }
+    document.getElementById('fsBtn').onclick = () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.()
+      else document.exitFullscreen?.()
+    }
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { if (idx < slides.length - 1) { idx++; render() } }
+      if (e.key === 'ArrowLeft') { if (idx > 0) { idx--; render() } }
+      if (e.key.toLowerCase() === 'f') document.getElementById('fsBtn').click()
+    })
+    render()
+  </script>
+</body>
+</html>

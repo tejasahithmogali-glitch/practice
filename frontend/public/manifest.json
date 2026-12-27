@@ -1,0 +1,9 @@
+{
+  "name": "VoltSlot — EV Charging Slot Finder",
+  "short_name": "VoltSlot",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#10b981",
+  "description": "Find live working EV chargers, check real wait times, book slots, and report faults."
+}
