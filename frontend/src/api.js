@@ -28,6 +28,8 @@ export function clearAuth() {
   localStorage.removeItem(USER_KEY)
 }
 
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '')
+
 async function request(path, options = {}) {
   const token = getStoredToken()
   const headers = {
@@ -37,7 +39,7 @@ async function request(path, options = {}) {
   if (token) {
     headers.Authorization = `Bearer ${token}`
   }
-  const res = await fetch(path, { ...options, headers })
+  const res = await fetch(`${API_BASE}${path}`, { ...options, headers })
   const text = await res.text()
   const data = text ? JSON.parse(text) : null
   if (!res.ok) {

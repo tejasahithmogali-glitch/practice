@@ -36,5 +36,8 @@ class Settings:
     bg_sweep_interval_seconds: int = int(os.getenv("BG_SWEEP_INTERVAL_SECONDS", "30"))
     enable_bg_worker: bool = os.getenv("ENABLE_BG_WORKER", "true").lower() == "true"
 
+    # Production CORS (comma-separated origins, or "*" for open demo)
+    allowed_origins: str = os.getenv("ALLOWED_ORIGINS", "*")
+
 
 settings = Settings()

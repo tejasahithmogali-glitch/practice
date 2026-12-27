@@ -39,6 +39,23 @@ export function StationSheet({
     setSlotsByCharger({})
   }, [station?.id])
 
+  // Refresh the currently expanded charger's slots whenever live station state updates
+  useEffect(() => {
+    if (!expandedChargerId || !station) return
+    let active = true
+    api
+      .getChargerSlots(expandedChargerId)
+      .then((res) => {
+        if (!active) return
+        const upcoming = res.slots.filter((s) => s.reason !== 'PAST').slice(0, 9)
+        setSlotsByCharger((prev) => ({ ...prev, [expandedChargerId]: upcoming }))
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [station, expandedChargerId])
+
   if (!station && !loading) return null
 
   const toggleSlots = async (chargerId) => {

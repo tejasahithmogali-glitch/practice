@@ -1,0 +1,43 @@
+# Round 2 Full-Stack Local/Cloud Deployment (PostgreSQL + PostGIS + Redis + API)
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: voltslot
+      POSTGRES_PASSWORD: voltslot_dev_password
+      POSTGRES_DB: voltslot
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/schema_postgis.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./db/seed_postgis.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U voltslot -d voltslot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  api:
+    build: .
+    environment:
+      # Swap to PostgreSQL driver (psycopg) when enabling PostGIS runtime queries
+      DATABASE_URL: sqlite:///./ev_finder.db
+      JWT_SECRET: change-me-in-production
+      ALLOWED_ORIGINS: "http://localhost:5173,http://127.0.0.1:5173"
+      ENABLE_BG_WORKER: "true"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+volumes:
+  pgdata:

@@ -245,7 +245,7 @@ def get_charger_slots(
         if unavailable_charger:
             available = False
             reason = charger.status
-        elif slot_end <= now:
+        elif cursor < now - timedelta(minutes=2):
             available = False
             reason = "PAST"
         else:

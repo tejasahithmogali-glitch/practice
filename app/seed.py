@@ -237,4 +237,8 @@ def seed_demo_data(db: Session) -> None:
             reason="Confirmed broken cable report",
         )
     )
+    db.flush()
+    from app.services.fault_service import recalculate_station_reliability
+    for st in db.execute(select(Station)).scalars().all():
+        recalculate_station_reliability(db, st)
     db.commit()

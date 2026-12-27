@@ -56,8 +56,8 @@ export function LiveMap({ stations, selectedId, onSelectStation }) {
           <span>·</span>
           <span>${waitLabel}</span>
         </div>`,
-        iconSize: [84, 30],
-        iconAnchor: [42, 15],
+        iconSize: null,
+        iconAnchor: [48, 16],
       })
 
       const existing = markersRef.current.get(st.id)

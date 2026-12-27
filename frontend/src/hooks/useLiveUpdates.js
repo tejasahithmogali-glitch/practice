@@ -20,11 +20,21 @@ export function useLiveUpdates({ tiles = [], stations = [], onEvent }) {
     let retryTimer = null
     let cancelled = false
 
-    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
+    const apiBase = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '')
+    const explicitWs = (import.meta.env.VITE_WS_BASE_URL || '').replace(/\/$/, '')
+    let wsOrigin
+    if (explicitWs) {
+      wsOrigin = explicitWs
+    } else if (apiBase) {
+      wsOrigin = apiBase.replace(/^http/, 'ws')
+    } else {
+      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
+      wsOrigin = `${protocol}//${window.location.host}`
+    }
     const params = new URLSearchParams()
     if (tilesKey) params.set('tiles', tilesKey)
     if (stationsKey) params.set('stations', stationsKey)
-    const wsUrl = `${protocol}//${window.location.host}/ws?${params.toString()}`
+    const wsUrl = `${wsOrigin}/ws?${params.toString()}`
 
     const connect = () => {
       if (cancelled) return
