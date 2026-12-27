@@ -49,12 +49,35 @@ if is_sqlite:
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False, expire_on_commit=False)
 
 
+import threading
+
+_init_lock = threading.Lock()
+_db_ready = False
+
+
 def init_db() -> None:
     from app import models  # noqa: F401
     Base.metadata.create_all(bind=engine)
 
 
+def ensure_seeded() -> None:
+    """Idempotent cold-start guard for serverless environments like Vercel."""
+    global _db_ready
+    if _db_ready and not settings.database_url.startswith("sqlite:////tmp"):
+        return
+    with _init_lock:
+        if _db_ready:
+            return
+        init_db()
+        from app.seed import seed_demo_data
+        with SessionLocal() as seed_db:
+            seed_demo_data(seed_db)
+        _db_ready = True
+
+
 def get_db() -> Generator[Session, None, None]:
+    if not _db_ready:
+        ensure_seeded()
     db = SessionLocal()
     try:
         yield db

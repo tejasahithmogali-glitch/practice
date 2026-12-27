@@ -6,11 +6,16 @@ import os
 from dataclasses import dataclass
 
 
+_IS_VERCEL = bool(os.getenv("VERCEL"))
+_DEFAULT_DB = "sqlite:////tmp/ev_finder.db" if _IS_VERCEL else "sqlite:///./ev_finder.db"
+_DEFAULT_BG = "false" if _IS_VERCEL else "true"
+
+
 @dataclass(frozen=True)
 class Settings:
     app_name: str = "EV Charging Slot Finder API"
     app_version: str = "1.0.0"
-    database_url: str = os.getenv("DATABASE_URL", "sqlite:///./ev_finder.db")
+    database_url: str = os.getenv("DATABASE_URL", _DEFAULT_DB)
     jwt_secret: str = os.getenv("JWT_SECRET", "dev-only-secret-change-in-production")
     jwt_algorithm: str = "HS256"
     jwt_expire_minutes: int = int(os.getenv("JWT_EXPIRE_MINUTES", "1440"))
@@ -34,7 +39,7 @@ class Settings:
 
     # Background worker interval
     bg_sweep_interval_seconds: int = int(os.getenv("BG_SWEEP_INTERVAL_SECONDS", "30"))
-    enable_bg_worker: bool = os.getenv("ENABLE_BG_WORKER", "true").lower() == "true"
+    enable_bg_worker: bool = os.getenv("ENABLE_BG_WORKER", _DEFAULT_BG).lower() == "true"
 
     # Production CORS (comma-separated origins, or "*" for open demo)
     allowed_origins: str = os.getenv("ALLOWED_ORIGINS", "*")
